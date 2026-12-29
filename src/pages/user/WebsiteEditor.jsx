@@ -191,7 +191,8 @@ export default function WebsiteEditor() {
             case 'Photography Class':
               return <PhotographyClassEdit data={website} setEditedContentsPresentOnLocal={setEditedContentsPresentOnLocal} />;
             default:
-              return <div>Website not found</div>;
+              return <PhotographyClassEdit data={website} setEditedContentsPresentOnLocal={setEditedContentsPresentOnLocal} />; // temporarily use same template for all
+              // return <div>Website not found</div>;
           }
         })()
       }

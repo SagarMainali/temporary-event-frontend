@@ -22,32 +22,77 @@ const refreshAxios = axios.create({
   withCredentials: true
 })
 
+let isRefreshing = false; // tag to prevent concurrent requests for refresh-token endpoint when it has already been triggered
+let failedQueue = [];
+
+const processQueue = (error) => {
+  failedQueue.forEach((prom) => {
+    if (error) {
+      prom.reject(error);
+    } else {
+      prom.resolve();
+    }
+  });
+  failedQueue = [];
+};
+
+let isRedirecting = false; // tag to prevent multiple triggers(toast & setTimeout) due to concurrent requests
+
+const handleAuthFailure = () => {
+  if (window.location.pathname !== '/login' && !isRedirecting) {
+    isRedirecting = true;
+
+    toast.error(
+      "Your session has expired. Please login again to continue. Redirecting to login page...",
+      { id: 'auth-error', duration: 4000 }
+    );
+    setTimeout(() => {
+      window.location.href = '/login';
+    }, 4000);
+  }
+};
+
 // Response Interceptor
 axios.interceptors.response.use(
   (response) => response, // positive response handling -> return response as it is without doing anything
   async (error) => { // errored response handling
     const originalRequest = error.config
 
-    // status 401 is invalid/expired token, this condition handles token expiration and its refreshing
-    if (error.response.status === 401 && error.response.data.message === 'Token has expired') {
-      try {
-        await refreshAxios.post("/auth/refresh-token");
-        // for refresh-token api, use dedicated axios instance that has no interceptors
-        // using the same axios instance would trigger this interceptor again creating recursion which are more prone to bugs if not handeled properly
-        // for example: if the refresh-token api returns error this interceptor would run again creating nested interceptor(recursion), only after its full execution it would move to catch block due to the recursive nature
-        return axios(originalRequest);
-      } catch (refreshAccessTokenError) { // Handle errors (e.g., refresh token expired or invalid)        
-        if (window.location.pathname !== '/login') {
-          toast.error(
-            "Your session has expired. Please login again to continue. Redirecting to login page...",
-            { duration: 5000 }
-          )
-          setTimeout(() => {
-            window.location.href = '/login';
-          }, 5000)
+    // status 401 is invalid/expired token
+    if (error.response?.status === 401) {
+
+      // if the token specifically expired, try to refresh it
+      if (error.response.data?.message === 'Token has expired' && !originalRequest._retry) {
+        // if a refresh is already in progress, queue this request
+        if (isRefreshing) {
+          return new Promise((resolve, reject) => {
+            failedQueue.push({ resolve, reject });
+          })
+            .then(() => axios(originalRequest)) // Retry once refresh completes
+            .catch((err) => Promise.reject(err));
         }
-        return Promise.reject(refreshAccessTokenError);
+
+        // otherwise, start the refresh process
+        originalRequest._retry = true; // Prevents infinite loops if retry also fails
+        isRefreshing = true;
+
+        try {
+          await refreshAxios.post("/auth/refresh-token");
+          processQueue(null); // Resolve all queued requests
+          // for refresh-token api, use dedicated axios instance that has no interceptors
+          // using the same axios instance would trigger this interceptor again creating recursion which are more prone to bugs if not handeled properly
+          // for example: if the refresh-token api returns error this interceptor would run again creating nested interceptor(recursion), only after its full execution it would move to catch block due to the recursive nature
+          return axios(originalRequest); //retry the original request
+        } catch (refreshAccessTokenError) { // Handle errors (e.g., refresh token expired or invalid)        
+          processQueue(refreshAccessTokenError); // Reject all queued requests
+          handleAuthFailure();
+          return Promise.reject(refreshAccessTokenError);
+        } finally {
+          isRefreshing = false; // Always unlock when done
+        }
       }
+
+      handleAuthFailure();
     }
 
     // propagate other type of errors without doing anything

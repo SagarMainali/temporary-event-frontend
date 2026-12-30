@@ -13,7 +13,7 @@ import { getSectionData } from '../../utils/utils'
 import { useSidebar } from '@/components/ui/sidebar'
 
 export default function PhotographyClassEdit({ data, setEditedContentsPresentOnLocal }) {
-    console.log("🚀 ~ PhotographyClassEdit ~ data:", data);
+    // console.log("🚀 ~ PhotographyClassEdit ~ data:", data);
 
     const { open: isSidebarOpen } = useSidebar();
 
@@ -169,7 +169,6 @@ export default function PhotographyClassEdit({ data, setEditedContentsPresentOnL
                 title="Have Some Queries? Send it."
                 formSectionId={formSectionId}
                 ticketSectionId={ticketSectionId}
-                // organizerEmail={data.belongsToThisEvent.email}
                 disabled={true}
             />
 

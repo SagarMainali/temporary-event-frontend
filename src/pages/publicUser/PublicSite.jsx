@@ -43,6 +43,7 @@ function PublicSite({ subdomain }) {
   return (
     // from switch case render corresponding Template Component through website.baseTemplate.templateName and pass website data
     <>
+      {/* temporarily use same template for all */}
       <PhotographyClassView data={website} />
       <Toaster
         theme="dark" // light, dark or system

@@ -8,6 +8,10 @@ export const resetPasswordUrl = '/auth/reset-password'
 export const changePasswordUrl = '/auth/change-password'
 export const refreshTokenUrl = '/auth/refresh-token'
 
+// ----------------- 👤 User Profile API Routes -----------------
+export const getProfileUrl = '/user/profile'
+export const updateProfileUrl = '/user/profile'
+
 // ----------------- 🎡 Event API Routes -----------------
 export const createEventUrl = '/event/create'
 export const fetchEventsUrl = '/event'
@@ -17,14 +21,14 @@ export const deleteEventUrl = (eventId) => `/event/${eventId}`
 
 // ----------------- 💻 Event API Routes -----------------
 export const createWebsiteUrl = '/website/create'
-export const getWebsiteUrl = (websiteId) => `/website/private/${websiteId}`
-export const saveWebsiteUrl = (websiteId) => `/website/save/${websiteId}`
-export const getSectionUrl = (websiteId, sectionId) => `/website/section/${websiteId}/${sectionId}`
-export const updateSectionUrl = (websiteId, sectionId) => `/website/section/${websiteId}/${sectionId}`
-export const deleteWebsiteUrl = (websiteId) => `/website/${websiteId}`
-export const getPublicWebsiteUrl = (subdomain) => `/website/public/${subdomain}`
-export const publishWebsiteUrl = (websiteId) => `/website/publish/${websiteId}`
-export const unpublishWebsiteUrl = (websiteId) => `/website/unpublish/${websiteId}`
+export const getWebsiteUrl = (websiteId) => `/website/${websiteId}/private`
+export const saveWebsiteUrl = (websiteId) => `/website/${websiteId}/save`
+export const getSectionUrl = (websiteId, sectionId) => `/website/${websiteId}/section/${sectionId}`
+export const updateSectionUrl = (websiteId, sectionId) => `/website/${websiteId}/section/${sectionId}`
+export const deleteWebsiteUrl = (websiteId) => `/website/${websiteId}/delete`
+export const getPublicWebsiteUrl = (subdomain) => `/website/${subdomain}/public`
+export const publishWebsiteUrl = (websiteId) => `/website/${websiteId}/publish`
+export const unpublishWebsiteUrl = (websiteId) => `/website/${websiteId}/unpublish`
 export const getPublishedWebsitesUrl = '/website/published/'
 export const sendEmailUrl = '/website/sendEmail'
 export const getSubmissionsUrl = '/website/submissions'

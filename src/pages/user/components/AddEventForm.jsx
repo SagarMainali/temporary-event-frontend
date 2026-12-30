@@ -64,7 +64,7 @@ function AddEventForm({ closeModal, onAddSuccess }) {
                 });
                 closeModal();
                 onAddSuccess(newEvent);
-                console.log("Event created:\n", newEvent);
+                // console.log("Event created:\n", newEvent);
 
             }
         } catch (error) {

@@ -17,7 +17,7 @@ import LandingPageEditor from "@/templates/photographyClass/sections/editorForms
 import { scrollToSection } from "@/templates/utils/utils";
 
 const LandingPage = ({ editable, formSectionId, scheduleSectionId, section, onUpdateSection }) => {
-  console.log("🚀 ~ LandingPage ~ section:", section)
+  // console.log("🚀 ~ LandingPage ~ section:", section)
 
   const { title, description, image, buttonNames, topics } = section.content;
 

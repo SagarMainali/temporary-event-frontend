@@ -23,7 +23,7 @@ export const sidebarSections = [
         title: "Account",
         items: [
             { label: "Profile", href: "/profile" },
-            { label: "Settings", href: "/settings" },
+            // { label: "Settings", href: "/settings" },
         ],
     },
 ];

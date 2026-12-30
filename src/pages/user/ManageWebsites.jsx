@@ -6,7 +6,7 @@ import CMSLoader from "@/components/loaders/CMSLoader";
 
 function ManagePublishedWebsites() {
     const [publishedWebsites, setPublishedWebsites] = useState([]);
-    console.log("🚀 ~ ManagePublishedWebsites ~ publishedWebsites:", publishedWebsites)
+    // console.log("🚀 ~ ManagePublishedWebsites ~ publishedWebsites:", publishedWebsites)
 
     const [loading, setLoading] = useState(true);
 
@@ -43,7 +43,7 @@ function ManagePublishedWebsites() {
                         ?
                         publishedWebsites.map((publishedWebsite) => <WebsiteCard publishedWebsite={publishedWebsite} key={publishedWebsite.website._id} />)
                         :
-                        <div>No websites have been published yet.</div>
+                        <div>You have not published any websites yet.</div>
                 }
             </div>
         </div>

@@ -10,7 +10,7 @@ import Form from '../sections/form'
 // import Footer from '../sections/footer'
 
 export default function PhotographyClassView({ data }) {
-    console.log("🚀 ~ PhotographyClassView ~ data:", data);
+    // console.log("🚀 ~ PhotographyClassView ~ data:", data);
 
     const { sections } = data;
 
@@ -65,7 +65,6 @@ export default function PhotographyClassView({ data }) {
                 title="Have Some Queries? Send it."
                 formSectionId={formSectionId}
                 ticketSectionId={ticketSectionId}
-                // organizerEmail={data.type !== 'template' ? data.belongsToThisEvent.email : null}
                 disabled={data.type === 'template'}
             />
 

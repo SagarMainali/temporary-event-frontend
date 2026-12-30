@@ -7,7 +7,7 @@ import { sendEmailUrl } from "@/config/urls";
 import CMSLoader from "@/components/loaders/CMSLoader";
 
 const Form = ({ title, formSectionId, ticketSectionId, section, disabled }) => {
-  console.log("🚀 ~ Form ~ section:", section)
+  // console.log("🚀 ~ Form ~ section:", section)
 
   const { image } = section.content;
 

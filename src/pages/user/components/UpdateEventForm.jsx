@@ -66,7 +66,7 @@ function UpdateEventForm({ closeModal, event, onUpdateSuccess }) {
                 });
                 closeModal();
                 onUpdateSuccess(updatedEvent);
-                console.log("Event updated:\n", updatedEvent);
+                // console.log("Event updated:\n", updatedEvent);
 
             }
         } catch (error) {

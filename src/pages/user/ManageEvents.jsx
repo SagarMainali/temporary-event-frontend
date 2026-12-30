@@ -10,21 +10,25 @@ import { CirclePlus } from "lucide-react";
 
 function ManageEvent() {
     const [events, setEvents] = useState([]);
+    const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         const fetchEvents = async () => {
+            setLoading(true);
             try {
                 const response = await axios.get(fetchEventsUrl);
                 setEvents(response.data.data);
             } catch (error) {
                 console.error("Error fetching data", error);
+            } finally {
+                setLoading(false);
             }
         };
 
         fetchEvents();
     }, []);
 
-    console.log("🚀 ~ ManageEvent ~ events:", events);
+    // console.log("🚀 ~ ManageEvent ~ events:", events);
 
     // update local state
     const onAddSuccess = (newEvent) => {
@@ -47,7 +51,7 @@ function ManageEvent() {
         ))
     }
 
-    if (events.length === 0) {
+    if (loading) {
         return <CMSLoader />
     }
 
@@ -64,9 +68,12 @@ function ManageEvent() {
             </div>
 
             <div className="flex gap-8 flex-wrap">
-                {events.length > 0 && events.map((event) => (
-                    <EventCard event={event} key={event._id} onDeleteSuccess={onDeleteSuccess} onUpdateSuccess={onUpdateSuccess} />
-                ))}
+                {events.length > 0
+                    ? events.map((event) => (
+                        <EventCard event={event} key={event._id} onDeleteSuccess={onDeleteSuccess} onUpdateSuccess={onUpdateSuccess} />
+                    ))
+                    : <div>You have not created any events yet.</div>
+                }
             </div>
         </div>
     )

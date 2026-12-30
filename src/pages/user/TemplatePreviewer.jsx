@@ -8,7 +8,7 @@ import { Loader2 } from 'lucide-react';
 export default function TemplatePreviewer() {
     const { templateId } = useParams();
     const [template, setTemplate] = useState();
-    console.log("🚀 ~ TemplatePreviewer ~ template:", template)
+    // console.log("🚀 ~ TemplatePreviewer ~ template:", template)
 
     useEffect(() => {
         const fetchTemplate = async () => {
@@ -34,6 +34,7 @@ export default function TemplatePreviewer() {
             return <PhotographyClassView data={template} />;
         // future cases for other templates
         default:
-            return <div>Template not found</div>;
+            return <PhotographyClassView data={template} />; // temporarily use same template for all
+        // return <div>Template not found</div>;
     }
 }

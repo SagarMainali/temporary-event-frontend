@@ -24,7 +24,7 @@ export default function PublishWebsiteForm({ closeModal, websiteId, setSubdomain
             if (response.data.success) {
                 // const publishedUrl = response.data.data.url;
                 const subdomain = response.data.data.subdomain;
-                console.log("🚀🚀🚀 ~ handleSubmission ~ subdomain:", subdomain)
+                // console.log("🚀🚀🚀 ~ handleSubmission ~ subdomain:", subdomain)
 
                 closeModal();
 

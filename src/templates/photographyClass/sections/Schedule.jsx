@@ -7,7 +7,7 @@ import ScheduleEditor from "./editorForms/ScheduleEditor";
 import { formatDate } from "@/utils/utils";
 
 const Schedule = ({ editable, scheduleSectionId, section, onUpdateSection }) => {  //Receive formRef as prop from app.jsx
-  console.log("🚀 ~ Schedule ~ section:", section)
+  // console.log("🚀 ~ Schedule ~ section:", section)
 
   const [activeIndex, setActiveIndex] = useState(0);
 

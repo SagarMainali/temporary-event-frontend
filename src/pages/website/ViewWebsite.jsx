@@ -5,7 +5,7 @@ import { Loader2 } from 'lucide-react';
 import axios from "@/axiosConfig"
 
 function ViewWebsite({ websiteId }) {
-    console.log("🚀 ~ ViewWebsite ~ websiteId:", websiteId)
+    // console.log("🚀 ~ ViewWebsite ~ websiteId:", websiteId)
 
     const [loading, setLoading] = useState(true);
 

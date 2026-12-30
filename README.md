@@ -17,6 +17,7 @@ This is a high-level prototype; future iterations may migrate to Next.js + TypeS
 | Auth        | JWT Access + Refresh Tokens (httpOnly cookies) | Secure stateless authentication |
 | Backend     | Express.js + Mongoose                          | REST API                        |
 | Database    | MongoDB (single DB, 4 collections)             | Multi-tenant relational data    |
+| Caching     | Redis                                          |     |
 | Deployment  | Vercel (wildcard subdomains)                   | Zero-config hosting             |
 
 ---

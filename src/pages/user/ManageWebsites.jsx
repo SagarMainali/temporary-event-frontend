@@ -6,7 +6,7 @@ import CMSLoader from "@/components/loaders/CMSLoader";
 
 function ManagePublishedWebsites() {
     const [publishedWebsites, setPublishedWebsites] = useState([]);
-    console.log("🚀 ~ ManagePublishedWebsites ~ publishedWebsites:", publishedWebsites)
+    // console.log("🚀 ~ ManagePublishedWebsites ~ publishedWebsites:", publishedWebsites)
 
     const [loading, setLoading] = useState(true);
 

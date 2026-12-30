@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Pen } from "lucide-react";
 
 const Bookticket = ({ editable, section, onUpdateSection }) => {
-  console.log("🚀 ~ Bookticket ~ section:", section)
+  // console.log("🚀 ~ Bookticket ~ section:", section)
 
   const { ticketPrice, eventDays } = section.content;
 

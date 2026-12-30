@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 
 export default function Leads() {
     const [submissions, setSubmissions] = useState([]);
-    console.log("🚀🚀🚀 ~ Leads ~ submissions:", submissions)
+    // console.log("🚀🚀🚀 ~ Leads ~ submissions:", submissions)
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {

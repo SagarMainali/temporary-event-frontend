@@ -8,7 +8,7 @@ import { Loader2 } from 'lucide-react';
 export default function TemplatePreviewer() {
     const { templateId } = useParams();
     const [template, setTemplate] = useState();
-    console.log("🚀 ~ TemplatePreviewer ~ template:", template)
+    // console.log("🚀 ~ TemplatePreviewer ~ template:", template)
 
     useEffect(() => {
         const fetchTemplate = async () => {

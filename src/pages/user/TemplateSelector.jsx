@@ -13,7 +13,7 @@ export default function TemplateSelector() {
     const [loading, setLoading] = useState(true);
     const [selectedTemplate, setSelectedTemplate] = useState(null);
     const { eventId } = useParams();
-    console.log("🚀 ~ TemplateSelector ~ eventId:", eventId)
+    // console.log("🚀 ~ TemplateSelector ~ eventId:", eventId)
     
     const navigate = useNavigate();
 
@@ -38,7 +38,7 @@ export default function TemplateSelector() {
                 templateId: selectedTemplate
             });
             if (response.data.success) {
-                console.log(response.data.data)
+                // console.log(response.data.data)
                 toast.success("Successfully selected template. Proceeding to edit page...");
                 setTimeout(() => navigate(`/events/${eventId}/edit-website/${response.data.data.websiteId}`), 2000);
             }

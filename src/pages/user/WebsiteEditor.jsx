@@ -22,7 +22,7 @@ export default function WebsiteEditor() {
   // this is used to mark that the section has been updated and saved on localstorage, which then will be used to render buttons conditionally
   // for eg: show "Save All" button only when one of the sections gets updated
   const [editedContentsPresentOnLocal, setEditedContentsPresentOnLocal] = useState(false);
-  console.log("🚀 ~ WebsiteEditor ~ website:", website);
+  // console.log("🚀 ~ WebsiteEditor ~ website:", website);
 
   const navigate = useNavigate();
 
@@ -75,7 +75,7 @@ export default function WebsiteEditor() {
       })
 
       if (response.data.success) {
-        console.log("Sections updated:", response.data);
+        // console.log("Sections updated:", response.data);
         toast.success("Successfully saved changes")
         clearAllWebsiteSections(); // remove data from localstorage
         setEditedContentsPresentOnLocal(false);

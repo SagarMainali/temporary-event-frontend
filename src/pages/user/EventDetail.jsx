@@ -10,7 +10,7 @@ import { formatDate } from '@/utils/utils';
 const EventDetail = () => {
   const { eventId } = useParams();
   const [event, setEvent] = useState(null);
-  console.log("🚀 ~ EventDetail ~ event:", event)
+  // console.log("🚀 ~ EventDetail ~ event:", event)
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 

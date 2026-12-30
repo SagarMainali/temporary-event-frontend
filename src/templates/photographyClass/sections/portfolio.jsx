@@ -5,7 +5,7 @@ import { Pen } from "lucide-react";
 import PortfolioEditor from "./editorForms/PortfolioEditor";
 
 const Portfolio = ({ editable, section, onUpdateSection }) => {
-  console.log("🚀 ~ Portfolio ~ section:", section)
+  // console.log("🚀 ~ Portfolio ~ section:", section)
 
   const { title, socials } = section.content;
 

@@ -10,7 +10,7 @@ import Form from '../sections/form'
 // import Footer from '../sections/footer'
 
 export default function PhotographyClassView({ data }) {
-    console.log("🚀 ~ PhotographyClassView ~ data:", data);
+    // console.log("🚀 ~ PhotographyClassView ~ data:", data);
 
     const { sections } = data;
 

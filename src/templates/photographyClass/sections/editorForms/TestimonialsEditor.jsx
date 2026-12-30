@@ -15,7 +15,7 @@ function TestimonialsEditor({ closeModal, section, onUpdateSection }) {
         testimonials
     });
 
-    console.log("🚀 ~ TestimonialsEditor ~ formData:", formData)
+    // console.log("🚀 ~ TestimonialsEditor ~ formData:", formData)
 
     const [imagesToDelete, setImagesToDelete] = useState([])
 

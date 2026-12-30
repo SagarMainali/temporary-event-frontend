@@ -24,7 +24,7 @@ function ManageEvent() {
         fetchEvents();
     }, []);
 
-    console.log("🚀 ~ ManageEvent ~ events:", events);
+    // console.log("🚀 ~ ManageEvent ~ events:", events);
 
     // update local state
     const onAddSuccess = (newEvent) => {

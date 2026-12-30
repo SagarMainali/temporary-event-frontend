@@ -5,7 +5,7 @@ import { Pen } from 'lucide-react';
 import LocationDetailsEditor from './editorForms/LocationDetailsEditor';
 
 const Location = ({ editable, section, onUpdateSection }) => {
-  console.log("🚀 ~ Location ~ section:", section)
+  // console.log("🚀 ~ Location ~ section:", section)
 
   const { title, image, googleMapLink } = section.content;
 

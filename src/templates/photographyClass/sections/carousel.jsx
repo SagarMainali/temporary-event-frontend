@@ -21,7 +21,7 @@ import { Pen } from "lucide-react";
 import TestimonialsEditor from "./editorForms/TestimonialsEditor";
 
 const Carousel = ({ editable, section, onUpdateSection }) => {
-    console.log("🚀 ~ Carousel ~ section:", section)
+    // console.log("🚀 ~ Carousel ~ section:", section)
 
     const { testimonials } = section.content;
 

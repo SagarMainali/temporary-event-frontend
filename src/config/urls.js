@@ -8,6 +8,10 @@ export const resetPasswordUrl = '/auth/reset-password'
 export const changePasswordUrl = '/auth/change-password'
 export const refreshTokenUrl = '/auth/refresh-token'
 
+// ----------------- 👤 User Profile API Routes -----------------
+export const getProfileUrl = '/user/profile'
+export const updateProfileUrl = '/user/profile'
+
 // ----------------- 🎡 Event API Routes -----------------
 export const createEventUrl = '/event/create'
 export const fetchEventsUrl = '/event'

@@ -10,6 +10,12 @@ export const LoginProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(false);
 
   useEffect(() => {
+    const skipAuthCheckPaths = ['/forgot-password', '/reset-password'];
+    if (skipAuthCheckPaths.includes(window.location.pathname)) {
+      setLoading(false);
+      return;
+    }
+
     const checkAuthState = async () => {
       try {
         const res = await axios.get(checkAuthStateUrl);

@@ -38,8 +38,10 @@ const processQueue = (error) => {
 
 let isRedirecting = false; // tag to prevent multiple triggers(toast & setTimeout) due to concurrent requests
 
+const PUBLIC_AUTH_PATHS = ['/login', '/register', '/forgot-password', '/reset-password'];
+
 const handleAuthFailure = () => {
-  if (window.location.pathname !== '/login' && !isRedirecting) {
+  if (!PUBLIC_AUTH_PATHS.includes(window.location.pathname) && !isRedirecting) {
     isRedirecting = true;
 
     toast.error(

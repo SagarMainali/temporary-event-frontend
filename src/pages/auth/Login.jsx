@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { Link } from "react-router-dom";
 import { useLogin } from "../../context/authContext";
 import { loginUrl } from "@/config/urls"
 import { toast } from "sonner"
@@ -45,7 +46,8 @@ export default function LoginPage() {
                 toast.success("Successfully logged in");
             setIsLoggedIn(true);
         } catch (error) {
-            toast.error("Failed to login");
+            console.log("🚀🚀🚀 ~ handleSubmit ~ error:", error)
+            toast.error(error?.response.data.message || "Failed to login");
             // console.error("Error logging in", error);
         } finally {
             setLoggingIn(false);
@@ -58,6 +60,11 @@ export default function LoginPage() {
                 <h3 className="font-semibold text-sm text-gray-600 text-center">Login to your account</h3>
                 <input className="bg-slate-100 w-[20rem] px-4 py-2 rounded-md outline-0" name="email" type="email" placeholder="Email" onChange={handleChange_Login} value={formData.email} />
                 <input className="bg-slate-100 w-[20rem] px-4 py-2 rounded-md outline-0" name="password" type="password" placeholder="Password" onChange={handleChange_Login} value={formData.password} />
+                <div className="w-[20rem] flex justify-end -mt-3">
+                    <Link to="/forgot-password" className="text-xs text-gray-600 hover:underline">
+                        Forgot password?
+                    </Link>
+                </div>
                 <Button type="submit" disabled={loggingIn}>
                     {
                         loggingIn
@@ -65,6 +72,12 @@ export default function LoginPage() {
                             : 'Login'
                     }
                 </Button>
+                <p className="text-sm text-gray-600">
+                    Don't have an account?{" "}
+                    <Link to="/register" className="font-semibold text-gray-800 hover:underline">
+                        Register
+                    </Link>
+                </p>
             </form>
         </div>
     )

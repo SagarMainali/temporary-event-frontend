@@ -1,5 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/auth/Login";
+import Register from "./pages/auth/Register";
+import ForgotPassword from "./pages/auth/ForgotPassword";
+import ResetPassword from "./pages/auth/ResetPassword";
 import DashboardLayout from "./pages/user/layout/DashboardLayout";
 import { getQueryParams } from './utils/utils'
 import ManageEvents from "@/pages/user/ManageEvents";
@@ -47,6 +50,24 @@ function App() {
           <Route
             path="/login"
             element={isLoggedIn ? <Navigate to="/dashboard" /> : <Login />}
+          />
+
+          {/* Register Route */}
+          <Route
+            path="/register"
+            element={isLoggedIn ? <Navigate to="/dashboard" /> : <Register />}
+          />
+
+          {/* Forgot Password Route */}
+          <Route
+            path="/forgot-password"
+            element={isLoggedIn ? <Navigate to="/dashboard" /> : <ForgotPassword />}
+          />
+
+          {/* Reset Password Route */}
+          <Route
+            path="/reset-password"
+            element={isLoggedIn ? <Navigate to="/dashboard" /> : <ResetPassword />}
           />
 
           <Route path="/preview-template/:templateId/" element={!isLoggedIn ? <Navigate to="/login" /> : <TemplatePreviewer />} />

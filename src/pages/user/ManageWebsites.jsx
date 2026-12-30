@@ -43,7 +43,7 @@ function ManagePublishedWebsites() {
                         ?
                         publishedWebsites.map((publishedWebsite) => <WebsiteCard publishedWebsite={publishedWebsite} key={publishedWebsite.website._id} />)
                         :
-                        <div>No websites have been published yet.</div>
+                        <div>You have not published any websites yet.</div>
                 }
             </div>
         </div>
